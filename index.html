@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHIKOKU DRIVE × TESLA JAPAN</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Serif+JP:wght@300;400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E8002D;
+    --white: #F5F0E8;
+    --black: #0A0A0A;
+    --ash: #1C1C1C;
+    --mist: #2E2E2E;
+    --gold: #C9A84C;
+    --ocean: #1A3A4A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Noto Serif JP', serif;
+    overflow-x: hidden;
+  }
+
+  /* ──────────────── HERO ──────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 40px 20px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 80%, rgba(26,58,74,0.6) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 20%, rgba(232,0,45,0.08) 0%, transparent 60%),
+      linear-gradient(180deg, #0A0A0A 0%, #0D1A22 50%, #0A0A0A 100%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 100%, black 0%, transparent 70%);
+  }
+
+  .hero-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 14vw, 180px);
+    line-height: 0.9;
+    text-align: center;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero-title .accent { color: var(--red); }
+
+  .hero-subtitle {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(13px, 2vw, 16px);
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: rgba(245,240,232,0.6);
+    margin-top: 20px;
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 40px;
+    margin-top: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  .hero-meta-item {
+    text-align: center;
+  }
+
+  .hero-meta-item .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--white);
+    display: block;
+    line-height: 1;
+  }
+
+  .hero-meta-item .unit {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--red);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .hero-divider {
+    width: 1px;
+    height: 50px;
+    background: rgba(255,255,255,0.15);
+    align-self: center;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.2s forwards;
+  }
+
+  .hero-scroll span {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: rgba(245,240,232,0.4);
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(232,0,45,0.8), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+
+  /* ──────────────── SECTION BASE ──────────────── */
+  section {
+    padding: 80px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 7vw, 72px);
+    line-height: 1;
+    margin-bottom: 32px;
+    color: var(--white);
+  }
+
+  /* ──────────────── CONCEPT ──────────────── */
+  .concept {
+    background: var(--ash);
+    padding: 80px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .concept::before {
+    content: 'SHIKOKU';
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    color: rgba(255,255,255,0.03);
+    letter-spacing: 0.1em;
+    pointer-events: none;
+  }
+
+  .concept-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .concept-body {
+    font-size: 15px;
+    line-height: 2;
+    font-weight: 300;
+    color: rgba(245,240,232,0.8);
+    max-width: 640px;
+  }
+
+  .concept-body strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .concept-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin-top: 56px;
+    background: rgba(255,255,255,0.08);
+  }
+
+  .pillar {
+    background: var(--ash);
+    padding: 32px 28px;
+    transition: background 0.3s;
+  }
+
+  .pillar:hover { background: var(--mist); }
+
+  .pillar-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .pillar-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+
+  .pillar-body {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.55);
+    font-weight: 300;
+  }
+
+  /* ──────────────── ITINERARY ──────────────── */
+  .itinerary-section {
+    background: var(--black);
+    padding: 80px 20px;
+  }
+
+  .itinerary-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .day-card {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 0;
+    margin-bottom: 2px;
+    background: var(--ash);
+    overflow: hidden;
+    transition: transform 0.3s;
+    cursor: pointer;
+  }
+
+  .day-card:hover { transform: translateX(4px); }
+
+  .day-card.open .day-content { display: block; }
+
+  .day-num {
+    background: var(--red);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 8px;
+    min-height: 80px;
+  }
+
+  .day-num .d {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.7);
+    text-transform: uppercase;
+  }
+
+  .day-num .n {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 44px;
+    color: white;
+    line-height: 1;
+  }
+
+  .day-header {
+    padding: 22px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .day-route {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.05em;
+    color: var(--white);
+  }
+
+  .day-theme {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.5);
+    letter-spacing: 0.08em;
+  }
+
+  .day-content {
+    display: none;
+    grid-column: 1 / -1;
+    padding: 0 28px 28px 108px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .stops {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-top: 20px;
+  }
+
+  .stop {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    position: relative;
+  }
+
+  .stop:last-child { border-bottom: none; }
+
+  .stop-time {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    padding-top: 2px;
+  }
+
+  .stop-info {}
+
+  .stop-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .stop-desc {
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.55);
+  }
+
+  .stop-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    padding: 4px 10px;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(245,240,232,0.5);
+    text-transform: uppercase;
+  }
+
+  .tag.red { border-color: var(--red); color: var(--red); }
+  .tag.gold { border-color: var(--gold); color: var(--gold); }
+
+  .expand-hint {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: rgba(245,240,232,0.3);
+    padding: 22px 28px;
+    text-transform: uppercase;
+    text-align: right;
+  }
+
+  /* ──────────────── PHOTO MOMENTS ──────────────── */
+  .photo-section {
+    background: var(--ash);
+    padding: 80px 20px;
+  }
+
+  .photo-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 40px;
+  }
+
+  .photo-card {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background: var(--mist);
+    cursor: pointer;
+  }
+
+  .photo-card:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 16/7;
+  }
+
+  .photo-bg {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.6s ease;
+  }
+
+  .photo-card:hover .photo-bg { transform: scale(1.05); }
+
+  /* Gradient "photos" representing each scene */
+  .p1 { background: linear-gradient(135deg, #0D2535 0%, #1A4A6A 40%, #0A1A22 100%); }
+  .p2 { background: linear-gradient(135deg, #1A2510 0%, #3A5520 50%, #0A1208 100%); }
+  .p3 { background: linear-gradient(135deg, #251A08 0%, #6A4A10 50%, #3A2A08 100%); }
+  .p4 { background: linear-gradient(135deg, #1A0A08 0%, #4A1008 50%, #0A0A0A 100%); }
+  .p5 { background: linear-gradient(135deg, #0A1A25 0%, #0D3A55 50%, #051015 100%); }
+
+  /* Scene illustration overlays */
+  .photo-scene {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(40px, 8vw, 80px);
+    opacity: 0.15;
+  }
+
+  .photo-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+  }
+
+  .photo-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--red);
+    margin-bottom: 6px;
+  }
+
+  .photo-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(20px, 4vw, 32px);
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .photo-tip {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.6);
+    line-height: 1.6;
+    max-width: 480px;
+  }
+
+  /* ──────────────── CHARGING ──────────────── */
+  .charging-section {
+    background: var(--black);
+    padding: 80px 20px;
+  }
+
+  .charging-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .charge-route {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-top: 40px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .charge-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 100px;
+    flex-shrink: 0;
+  }
+
+  .charge-dot {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--mist);
+    border: 2px solid rgba(255,255,255,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 10px;
+    transition: all 0.3s;
+  }
+
+  .charge-dot.active {
+    background: var(--red);
+    border-color: var(--red);
+  }
+
+  .charge-dot.supercharger {
+    background: rgba(232,0,45,0.15);
+    border-color: var(--red);
+  }
+
+  .charge-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: rgba(245,240,232,0.6);
+    text-align: center;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .charge-line {
+    flex: 1;
+    min-width: 30px;
+    height: 2px;
+    background: rgba(255,255,255,0.1);
+    position: relative;
+    top: -30px;
+  }
+
+  .charge-line.active { background: var(--red); }
+
+  .charge-notice {
+    margin-top: 32px;
+    padding: 20px 24px;
+    background: rgba(232,0,45,0.08);
+    border-left: 3px solid var(--red);
+    font-size: 13px;
+    line-height: 1.9;
+    color: rgba(245,240,232,0.7);
+    font-weight: 300;
+  }
+
+  /* ──────────────── ACCOMMODATIONS ──────────────── */
+  .accom-section {
+    background: var(--ash);
+    padding: 80px 20px;
+  }
+
+  .accom-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .accom-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 40px;
+  }
+
+  .accom-card {
+    background: var(--mist);
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .accom-card:hover { background: #363636; }
+
+  .accom-night {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 60px;
+    color: rgba(255,255,255,0.06);
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .accom-type {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .accom-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+
+  .accom-desc {
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: rgba(245,240,232,0.55);
+  }
+
+  .accom-highlight {
+    margin-top: 16px;
+    padding: 12px 0 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 11px;
+    color: rgba(245,240,232,0.4);
+    font-weight: 300;
+  }
+
+  .accom-highlight strong { color: var(--gold); font-weight: 400; }
+
+  /* ──────────────── ACTIVITIES ──────────────── */
+  .activities-section {
+    background: var(--black);
+    padding: 80px 20px;
+  }
+
+  .activities-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .activity-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 40px;
+  }
+
+  .activity-item {
+    background: var(--ash);
+    padding: 28px 28px;
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    gap: 16px;
+    transition: background 0.3s;
+  }
+
+  .activity-item:hover { background: var(--mist); }
+
+  .activity-icon {
+    font-size: 26px;
+    padding-top: 2px;
+  }
+
+  .activity-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .activity-desc {
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.55);
+  }
+
+  /* ──────────────── FOOTER CTA ──────────────── */
+  .cta-section {
+    background: var(--red);
+    padding: 80px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 50% 100%, rgba(0,0,0,0.3) 0%, transparent 70%);
+  }
+
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 10vw, 100px);
+    color: white;
+    line-height: 0.95;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 20px;
+  }
+
+  .cta-sub {
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.75);
+    position: relative;
+    z-index: 1;
+    margin-bottom: 40px;
+  }
+
+  .cta-details {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-detail {
+    text-align: center;
+  }
+
+  .cta-detail .label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .cta-detail .value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: white;
+  }
+
+
+  .hero-date-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.7s forwards;
+  }
+  .date-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: rgba(245,240,232,0.4);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .date-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    background: rgba(232,0,45,0.12);
+    border: 1px solid rgba(232,0,45,0.35);
+    padding: 6px 24px;
+  }
+
+  /* ──────── WEATHER SECTION ──────── */
+  .weather-section {
+    background: var(--black);
+    padding: 80px 20px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .weather-inner { max-width: 900px; margin: 0 auto; }
+  .weather-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 40px;
+  }
+  .weather-card {
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .weather-card.may { background: rgba(26,58,74,0.5); border: 1px solid rgba(100,180,220,0.2); }
+  .weather-card.june { background: rgba(40,30,10,0.7); border: 1px solid rgba(200,150,50,0.2); }
+  .weather-card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .weather-card.may .weather-card-title { color: #7DCFEF; }
+  .weather-card.june .weather-card-title { color: var(--gold); }
+  .weather-rec {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    padding: 4px 10px;
+    display: inline-block;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+  .weather-card.may .weather-rec { background: rgba(100,220,180,0.15); color: #7DCFEF; border: 1px solid rgba(100,220,180,0.3); }
+  .weather-card.june .weather-rec { background: rgba(232,160,0,0.12); color: var(--gold); border: 1px solid rgba(232,160,0,0.25); }
+  .weather-rows { display: flex; flex-direction: column; gap: 10px; }
+  .weather-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 13px;
+  }
+  .weather-row:last-child { border-bottom: none; }
+  .w-key { color: rgba(245,240,232,0.5); font-weight: 300; font-size: 12px; }
+  .w-val { color: var(--white); font-weight: 600; font-size: 14px; }
+  .weather-note {
+    margin-top: 16px;
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: rgba(245,240,232,0.5);
+  }
+  .weather-verdict {
+    margin-top: 40px;
+    padding: 28px;
+    background: rgba(232,0,45,0.07);
+    border-left: 3px solid var(--red);
+  }
+  .weather-verdict-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--white);
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+  }
+  .weather-verdict-body {
+    font-size: 13px;
+    line-height: 2;
+    color: rgba(245,240,232,0.7);
+    font-weight: 300;
+  }
+  .weather-verdict-body strong { color: var(--white); font-weight: 600; }
+  @media (max-width: 640px) {
+    .weather-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ──────────────── ANIMATIONS ──────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ──────────────── RESPONSIVE ──────────────── */
+  @media (max-width: 640px) {
+    .concept-pillars { grid-template-columns: 1fr; }
+    .photo-grid { grid-template-columns: 1fr; }
+    .photo-card:first-child { aspect-ratio: 4/3; }
+    .accom-grid { grid-template-columns: 1fr; }
+    .activity-list { grid-template-columns: 1fr; }
+    .hero-meta { gap: 20px; }
+    .day-content { padding-left: 28px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-meta .hero-divider { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <p class="hero-label">Tesla Japan × Car Community · 2026</p>
+
+  <h1 class="hero-title">
+    SHIKOKU<br>
+    <span class="accent">DRIVE</span>
+  </h1>
+
+  <p class="hero-subtitle">四国横断自驾 ｜ 大阪 → 足摺岬 → 大阪</p>
+
+  <div class="hero-date-badge">
+    <span class="date-label">Activity Date</span>
+    <span class="date-value">2026年5月下旬 — 6月初</span>
+  </div>
+
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="num">4</span>
+      <span class="unit">Days</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-meta-item">
+      <span class="num">700</span>
+      <span class="unit">KM</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-meta-item">
+      <span class="num">3</span>
+      <span class="unit">Nights</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-meta-item">
+      <span class="num">8</span>
+      <span class="unit">Spots</span>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<!-- ══════════════════ CONCEPT ══════════════════ -->
+<div class="concept">
+  <div class="concept-inner">
+    <p class="section-label reveal">Activity Concept</p>
+    <h2 class="section-title reveal">四国的<br>另一种打开方式</h2>
+
+    <p class="concept-body reveal">
+      四国是日本本州以外少有保留原始面貌的地方——峡谷秘境、清流古桥、太平洋绝壁。<br><br>
+      这一次，我们用 <strong>Tesla</strong> 丈量它。<br>
+      从大阪出发，穿越德岛的祖谷秘境，深入高知的清流与洞窟，最终抵达四国最南端的足摺岬——站在悬崖边，面朝无边的太平洋。<br><br>
+      <strong>这不只是一场自驾，是一场关于「边界」的旅行。</strong><br>
+      陆地的边界、文明的边界、日常的边界。
+    </p>
+
+    <div class="concept-pillars reveal">
+      <div class="pillar">
+        <span class="pillar-icon">🚗</span>
+        <div class="pillar-title">驾驶乐趣</div>
+        <p class="pillar-body">峡谷栈道、沿海公路、山间弯道，兼顾Tesla长途性能与四国独特道路体验</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">📸</span>
+        <div class="pillar-title">摄影出片</div>
+        <p class="pillar-body">每一站均为摄影黄金场景，涵盖悬崖、峡谷、清流、星空篝火与太平洋日落</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">🔥</span>
+        <div class="pillar-title">高端体验</div>
+        <p class="pillar-body">百年古民家格兰平、足摺岬精品度假村、悬崖温泉与专属晚宴，拒绝普通行程</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════ WEATHER & DATE ══════════════════ -->
+<div class="weather-section">
+  <div class="weather-inner">
+    <p class="section-label reveal">Date Planning</p>
+    <h2 class="section-title reveal">日期怎么选？</h2>
+
+    <div class="weather-grid">
+      <div class="weather-card may reveal">
+        <div class="weather-card-title">5月下旬</div>
+        <span class="weather-rec">⭐ 强烈推荐</span>
+        <div class="weather-rows">
+          <div class="weather-row"><span class="w-key">白天气温</span><span class="w-val">22–26°C</span></div>
+          <div class="weather-row"><span class="w-key">夜间气温</span><span class="w-val">15–19°C（露营舒适）</span></div>
+          <div class="weather-row"><span class="w-key">降雨概率</span><span class="w-val">低～中（梅雨前）</span></div>
+          <div class="weather-row"><span class="w-key">日照时长</span><span class="w-val">长，约13小时</span></div>
+          <div class="weather-row"><span class="w-key">四万十川</span><span class="w-val">新绿 + 清澈水位稳定</span></div>
+          <div class="weather-row"><span class="w-key">足摺岬</span><span class="w-val">晴天率高，悬崖风景最佳</span></div>
+        </div>
+        <p class="weather-note">梅雨入梅前的黄金窗口。新绿最茂盛的季节，山间公路翠绿如画；气温适合露营，夜间不过冷；日照充足，出片率最高。是整年中最适合本次活动的时间段。</p>
+      </div>
+
+      <div class="weather-card june reveal">
+        <div class="weather-card-title">6月上中旬</div>
+        <span class="weather-rec">⚠️ 可行，但需备案</span>
+        <div class="weather-rows">
+          <div class="weather-row"><span class="w-key">白天气温</span><span class="w-val">23–27°C</span></div>
+          <div class="weather-row"><span class="w-key">夜间气温</span><span class="w-val">19–22°C</span></div>
+          <div class="weather-row"><span class="w-key">降雨概率</span><span class="w-val">高（梅雨期）</span></div>
+          <div class="weather-row"><span class="w-key">高知降水量</span><span class="w-val">全年最高月份</span></div>
+          <div class="weather-row"><span class="w-key">峡谷水位</span><span class="w-val">雨后暴涨，绿意更深</span></div>
+          <div class="weather-row"><span class="w-key">户外活动</span><span class="w-val">部分需室内备案</span></div>
+        </div>
+        <p class="weather-note">气温适宜但降雨风险显著上升。高知县6月是全年降水量最高的月份，可能出现连续阴雨。若选择6月，需为篝火露营和足摺岬拍摄准备天气预备方案，建议缩短露营比重、增加室内高端体验。</p>
+      </div>
+    </div>
+
+    <div class="weather-verdict reveal">
+      <div class="weather-verdict-title">📅 日期建议</div>
+      <div class="weather-verdict-body">
+        综合气候、出片效果与活动体验，<strong>首选5月22日（周五）出发，5月25日（周一）返回大阪</strong>，或<strong>5月29日 – 6月1日</strong>作为备选窗口。<br><br>
+        若最终确定6月，建议选<strong>6月上旬</strong>（入梅前后，尚在梅雨初期，晴间天气概率相对较高），同时在行程中加入龙河洞等<strong>雨天不受影响的室内景点</strong>作为缓冲，将露营安排在德岛段（高知西部降水更多）。<br><br>
+        建议与Tesla Japan确认后，提前<strong>6–8周预约</strong> The Mana Village 和古民家MATOBA，两者均为小体量精品住宿，节假日前后档期极为紧张。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ ITINERARY ══════════════════ -->
+<div class="itinerary-section">
+  <div class="itinerary-inner">
+    <p class="section-label reveal">Full Itinerary</p>
+    <h2 class="section-title reveal">四天行程</h2>
+
+    <!-- DAY 1 -->
+    <div class="day-card reveal" onclick="toggleDay(this)">
+      <div class="day-num"><span class="d">Day</span><span class="n">1</span></div>
+      <div class="day-header">
+        <div class="day-route">大阪 → 鸣门涡潮 → 筧田之渊</div>
+        <div class="day-theme">入岛仪式 · 篝火第一夜 · 德岛秘境</div>
+      </div>
+      <div class="expand-hint">点击展开 ↓</div>
+      <div class="day-content">
+        <div class="stops">
+          <div class="stop">
+            <div class="stop-time">08:00</div>
+            <div class="stop-info">
+              <div class="stop-name">🚩 大阪集结出发</div>
+              <div class="stop-desc">车队在大阪宽阔停车场集结，逆光侧拍Tesla阵列出发照。建议提前确认无人机申请——俯拍车队过明石海峡大桥是整个活动的开场大片。</div>
+              <div class="stop-tags"><span class="tag red">车队合影</span><span class="tag">无人机</span></div>
+            </div>
+          </div>
+          <div class="stop">
+            <div class="stop-time">11:00</div>
+            <div class="stop-info">
+              <div class="stop-name">🌊 鸣门涡潮</div>
+              <div class="stop-desc">大鸣门桥玻璃栈道「渦の道」向下俯拍涡潮，此处海峡宽仅1.3km，潮差最大达1.5m，涌流极为壮观。⚠️ 请提前查询当天潮汐时刻表，涨退潮前后1小时效果最佳。</div>
+              <div class="stop-tags"><span class="tag gold">摄影重点</span><span class="tag">潮汐时刻表必查</span></div>
+            </div>
+          </div>
+          <div class="stop">
+            <div class="stop-time">16:30</div>
+            <div class="stop-info">
+              <div class="stop-name">🏕️ 筧田之渊 · 设营</div>
+              <div class="stop-desc">沿吉野川溯流而上，傍晚抵达。筧田之渊为国家天然纪念物，奇形怪状的河岩与翠绿深潭构成极具质感的自然背景。Tesla车队环形停放，车灯作为氛围光源。</div>
+              <div class="stop-tags"><span class="tag">国家天然纪念物</span><span class="tag gold">露营设营</span></div>
+            </div>
+          </div>
+          <div class="stop">
+            <div class="stop-time">19:00</div>
+            <div class="stop-info">
+              <div class="stop-name">🔥 篝火晚宴</div>
+              <div class="stop-desc">阿波尾鸡烧烤 + 高地威士忌。篝火燃起后，长曝光拍摄火光与星轨——河岩与Tesla车身共同入画，是整趟旅程最具仪式感的一夜。</div>
+              <div class="stop-tags"><span class="tag red">篝火</span><span class="tag gold">星空摄影</span><span class="tag">阿波尾鸡</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="day-card reveal" onclick="toggleDay(this)">
+      <div class="day-num"><span class="d">Day</span><span class="n">2</span></div>
+      <div class="day-header">
+        <div class="day-route">大步危峡谷 → 祖谷溪 → 古民家MATOBA</div>
+        <div class="day-theme">日本三大秘境 · 峡谷深处的一夜</div>
+      </div>
+      <div class="expand-hint">点击展开 ↓</div>
+      <div class="day-content">
+        <div class="stops">
+          <div class="stop">
+            <div class="stop-time">09:00</div>
+            <div class="stop-info">
+              <div class="stop-name">🏔️ 大步危峡谷</div>
+              <div class="stop-desc">翡翠绿的激流与白色岩壁，是拍Tesla在悬崖公路行驶的绝佳场景。可乘游船从水面仰拍崖壁上的车队（需提前协调许可），反差极强，构图稀缺。</div>
+              <div class="stop-tags"><span class="tag gold">摄影重点</span><span class="tag">游船可协调</span></div>
+            </div>
+          </div>
+          <div class="stop">
+            <div class="stop-time">11:30</div>
+            <div class="stop-info">
+              <div class="stop-name">🌿 祖谷溪 · 葛桥徒步</div>
+              <div class="stop-desc">日本三大秘境之一。葛桥（かずら橋）是用野葡萄藤编织的古代桥梁，步行体验惊险，云雾缭绕时如仙境。早起时段薄雾效果最佳，摄影师可提前部署。</div>
+              <div class="stop-tags"><span class="tag red">日本三大秘境</span><span class="tag">徒步</span><span class="tag gold">薄雾摄影</span></div>
+            </div>
+          </div>
+          <div class="stop">
+            <div class="stop-time">16:00</div>
+            <div class="stop-info">
+              <div class="stop-name">🏡 古民家格兰平 MATOBA 入住</div>
+              <div class="stop-desc">评分4.8的百年古民家改造精品格兰平，拥有祖谷溪全景露台。被评价为「日本最美的古民家住宿之一」，深藏山中，不走寻常路的住宿选择。</div>
+              <div class="stop-tags"><span class="tag gold">评分4.8</span><span class="tag">百年古民家</span><span class="tag">峡谷全景</span></div>
+            </div>
+          </div>
+          <div class="stop">
+            <div class="stop-time">18:30</div>
+            <div class="stop-info">
+              <div class="stop-name">🍖 围炉裏晚餐 + 露台BBQ</div>
+              <div class="stop-desc">体验日本传统囲炉裏（地炉）烹饪文化，木炭燃烧的烟火气与古民家氛围相得益彰。露台可俯瞰峡谷，是拍摄Tesla配夜景山谷的绝佳视角。</div>
+              <div class="stop-tags"><span class="tag">囲炉裏</span><span class="tag red">BBQ</span><span class="tag gold">夜景摄影</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 3 -->
+    <div class="day-card reveal" onclick="toggleDay(this)">
+      <div class="day-num"><span class="d">Day</span><span class="n">3</span></div>
+      <div class="day-header">
+        <div class="day-route">龙河洞 → 四万十川 → 足摺岬</div>
+        <div class="day-theme">最长驾驶日 · 太平洋日落 · 绝壁温泉</div>
+      </div>
+      <div class="expand-hint">点击展开 ↓</div>
+      <div class="day-content">
+        <div class="stops">
+          <div class="stop">
+            <div class="stop-time">09:00</div>
+            <div class="stop-info">
+              <div class="stop-name">🦇 龙河洞</div>
+              <div class="stop-desc">1.75亿年历史的钟乳石洞窟，全长4km。洞内有神秘蓝光水池，关闭辅助光进行长曝光可拍出震撼画面。探险路线需提前预约，全程配备专业向导。</div>
+              <div class="stop-tags"><span class="tag">1.75亿年</span><span class="tag gold">长曝光摄影</span><span class="tag red">需预约</span></div>
+            </div>
+          </div>
+          <div class="stop">
+            <div class="stop-time">12:00</div>
+            <div class="stop-info">
+              <div class="stop-name">🌊 四万十川 · 沉下桥</div>
+              <div class="stop-desc">「日本最后的清流」。沿河驾驶，停在佐田沉下桥处——Tesla与古朴矮桥、澄澈河流三角构图，是此行宣传物料的封面级候选画面。</div>
+              <div class="stop-tags"><span class="tag gold">封面级摄影</span><span class="tag">沉下桥</span></div>
+            </div>
+          </div>
+          <div class="stop">
+            <div class="stop-time">16:00</div>
+            <div class="stop-info">
+              <div class="stop-name">🌅 足摺岬 · 四国最南端</div>
+              <div class="stop-desc">站在悬崖边，面朝无边太平洋。1.5km环形悬崖步道，徒步全程俯瞰惊涛骇浪。黄昏时分，Tesla车头朝海侧拍配夕阳剪影，是整个活动的高潮画面。</div>
+              <div class="stop-tags"><span class="tag red">四国最南端</span><span class="tag gold">黄昏大片</span><span class="tag">悬崖步道徒步</span></div>
+            </div>
+          </div>
+          <div class="stop">
+            <div class="stop-time">18:00</div>
+            <div class="stop-info">
+              <div class="stop-name">🏨 The Mana Village · Tesla专属晚宴</div>
+              <div class="stop-desc">足摺岬唯一精品度假酒店。悬崖边露天温泉、太平洋海景意式餐厅（评论称「可媲美Nobu」）。这里是此行与Tesla Japan合作的官方合作晚宴地点，完美收官Day 3。</div>
+              <div class="stop-tags"><span class="tag gold">精品酒店</span><span class="tag red">Tesla专属晚宴</span><span class="tag">悬崖温泉</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 4 -->
+    <div class="day-card reveal" onclick="toggleDay(this)">
+      <div class="day-num"><span class="d">Day</span><span class="n">4</span></div>
+      <div class="day-header">
+        <div class="day-route">桂滨 → 高知 → 返回大阪</div>
+        <div class="day-theme">最后的海岸 · 收官仪式</div>
+      </div>
+      <div class="expand-hint">点击展开 ↓</div>
+      <div class="day-content">
+        <div class="stops">
+          <div class="stop">
+            <div class="stop-time">07:00</div>
+            <div class="stop-info">
+              <div class="stop-name">🌅 足摺岬日出</div>
+              <div class="stop-desc">足摺岬日出方向极佳。清晨5:30-6:30是黄金摄影时段——悬崖边Tesla剪影配日出，光线柔和，色调绝美。住在Mana Village的极大优势。</div>
+              <div class="stop-tags"><span class="tag gold">日出摄影</span><span class="tag">晨5:30起拍</span></div>
+            </div>
+          </div>
+          <div class="stop">
+            <div class="stop-time">09:00</div>
+            <div class="stop-info">
+              <div class="stop-name">🏖️ 桂滨公园</div>
+              <div class="stop-desc">高知最具代表性的海岸风景，松林、黑沙滩与太平洋三重叠景。坂本龙马铜像立于此处，象征开拓精神——与Tesla的品牌气质高度吻合，适合制作官方宣传素材。</div>
+              <div class="stop-tags"><span class="tag gold">官方宣传素材</span><span class="tag">坂本龙马</span><span class="tag">黑沙滩</span></div>
+            </div>
+          </div>
+          <div class="stop">
+            <div class="stop-time">18:30</div>
+            <div class="stop-info">
+              <div class="stop-name">🏁 返抵大阪 · 结营晚宴</div>
+              <div class="stop-desc">预计傍晚18:00-19:00返回大阪。建议在大阪预订收官晚宴，于餐桌上完成本次活动的照片分享与集体回顾，同时宣布下次活动预告。</div>
+              <div class="stop-tags"><span class="tag red">结营晚宴</span><span class="tag">照片分享</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════ PHOTO MOMENTS ══════════════════ -->
+<div class="photo-section">
+  <div class="photo-inner">
+    <p class="section-label reveal">Photography Guide</p>
+    <h2 class="section-title reveal">5个出大片<br>的场景</h2>
+
+    <div class="photo-grid">
+      <div class="photo-card reveal">
+        <div class="photo-bg p1"></div>
+        <div class="photo-scene">🌊</div>
+        <div class="photo-overlay">
+          <div class="photo-num">SHOT 01</div>
+          <div class="photo-title">鸣门涡潮<br>玻璃栈道俯拍</div>
+          <div class="photo-tip">从大鸣门桥玻璃栈道「渦の道」直视脚下涡潮，加入Tesla车队过桥的无人机跟拍，海峡壮阔感极强。涨退潮前后1小时为黄金窗口。</div>
+        </div>
+      </div>
+
+      <div class="photo-card reveal">
+        <div class="photo-bg p2"></div>
+        <div class="photo-scene">🌿</div>
+        <div class="photo-overlay">
+          <div class="photo-num">SHOT 02</div>
+          <div class="photo-title">大步危峡谷<br>悬崖公路行驶</div>
+          <div class="photo-tip">翡翠绿激流配白色岩壁，Tesla沿S形山路行驶，游船水面仰角拍摄。光比强，建议曝光补偿+1。</div>
+        </div>
+      </div>
+
+      <div class="photo-card reveal">
+        <div class="photo-bg p3"></div>
+        <div class="photo-scene">🔥</div>
+        <div class="photo-overlay">
+          <div class="photo-num">SHOT 03</div>
+          <div class="photo-title">筧田之渊<br>篝火星轨长曝光</div>
+          <div class="photo-tip">车灯环绕篝火，长曝光30s+星轨叠加。河岩与车身线条共同入画，构图有力。三脚架必备，建议f/2.8, ISO 3200, 30s。</div>
+        </div>
+      </div>
+
+      <div class="photo-card reveal">
+        <div class="photo-bg p4"></div>
+        <div class="photo-scene">🌅</div>
+        <div class="photo-overlay">
+          <div class="photo-num">SHOT 04</div>
+          <div class="photo-title">足摺岬<br>黄昏太平洋剪影</div>
+          <div class="photo-tip">悬崖边Tesla侧面对海，黄昏逆光剪影。无遮挡狂风配合，适合广角+低角度仰拍，天空层次丰富。日出同样精彩，Mana Village住客可就地拍摄。</div>
+        </div>
+      </div>
+
+      <div class="photo-card reveal">
+        <div class="photo-bg p5"></div>
+        <div class="photo-scene">🌊</div>
+        <div class="photo-overlay">
+          <div class="photo-num">SHOT 05</div>
+          <div class="photo-title">四万十川<br>沉下桥三角构图</div>
+          <div class="photo-tip">Tesla + 古朴矮桥 + 清流三角构图，是全程宣传物料的封面级画面。清晨水雾未散，色温偏暖，建议早9-10点到达。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ CHARGING ══════════════════ -->
+<div class="charging-section">
+  <div class="charging-inner">
+    <p class="section-label reveal">EV Route Planning</p>
+    <h2 class="section-title reveal">⚡ 充电节点</h2>
+
+    <div class="charge-route reveal">
+      <div class="charge-node">
+        <div class="charge-dot active">🏙️</div>
+        <div class="charge-name">大阪<br>出发前满电</div>
+      </div>
+      <div class="charge-line active"></div>
+      <div class="charge-node">
+        <div class="charge-dot supercharger">⚡</div>
+        <div class="charge-name">德岛市<br>充满后出发</div>
+      </div>
+      <div class="charge-line"></div>
+      <div class="charge-node">
+        <div class="charge-dot">🏕️</div>
+        <div class="charge-name">筧田之渊<br>露营地</div>
+      </div>
+      <div class="charge-line"></div>
+      <div class="charge-node">
+        <div class="charge-dot supercharger">⚡</div>
+        <div class="charge-name">高知市<br>龙河洞附近</div>
+      </div>
+      <div class="charge-line"></div>
+      <div class="charge-node">
+        <div class="charge-dot supercharger">⚡</div>
+        <div class="charge-name">中村/四万十市<br>前往足摺前满电</div>
+      </div>
+      <div class="charge-line"></div>
+      <div class="charge-node">
+        <div class="charge-dot">🌊</div>
+        <div class="charge-name">足摺岬<br>终点</div>
+      </div>
+      <div class="charge-line"></div>
+      <div class="charge-node">
+        <div class="charge-dot supercharger">⚡</div>
+        <div class="charge-name">高知市<br>回程补电</div>
+      </div>
+      <div class="charge-line"></div>
+      <div class="charge-node">
+        <div class="charge-dot active">🏙️</div>
+        <div class="charge-name">大阪<br>返回</div>
+      </div>
+    </div>
+
+    <div class="charge-notice reveal">
+      ⚠️ <strong>注意</strong>：四国充电桩密度低于本州，尤其高知县西部至足摺岬段约120km内充电资源有限。<strong>建议每次停靠超充时充至90%以上</strong>，预留余量应对山路耗电。Tesla官方App路线规划功能已集成四国超充地图，出发前请在车内导航中提前规划整段路线。
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ ACCOMMODATIONS ══════════════════ -->
+<div class="accom-section">
+  <div class="accom-inner">
+    <p class="section-label reveal">Where We Stay</p>
+    <h2 class="section-title reveal">3夜住宿</h2>
+
+    <div class="accom-grid">
+      <div class="accom-card reveal">
+        <div class="accom-night">1</div>
+        <div class="accom-type">Day 1 · 德岛</div>
+        <div class="accom-name">筧田之渊<br>露营地</div>
+        <div class="accom-desc">国家天然纪念物内设营。吉野川奇岩深潭，具备观景台、小屋和基础设施，是整趟旅程最具野性感的一夜。</div>
+        <div class="accom-highlight">🔥 <strong>篝火晚宴</strong> · 星空长曝光 · 阿波尾鸡BBQ</div>
+      </div>
+      <div class="accom-card reveal">
+        <div class="accom-night">2</div>
+        <div class="accom-type">Day 2 · 祖谷</div>
+        <div class="accom-name">古民家格兰平<br>MATOBA</div>
+        <div class="accom-desc">评分4.8，百年古民家改造。祖谷溪全景露台，深山秘境感极强，囲炉裏料理，被称为「日本最值得住一次的民宿」。</div>
+        <div class="accom-highlight">🏡 <strong>百年古民家</strong> · 囲炉裏晚餐 · 峡谷夜景</div>
+      </div>
+      <div class="accom-card reveal">
+        <div class="accom-night">3</div>
+        <div class="accom-type">Day 3 · 足摺岬</div>
+        <div class="accom-name">The Mana<br>Village</div>
+        <div class="accom-desc">足摺岬唯一精品度假酒店。悬崖边露天温泉直面太平洋，意式海景餐厅，是Tesla Japan合作专属晚宴的首选场地。</div>
+        <div class="accom-highlight">🌊 <strong>Tesla专属晚宴</strong> · 悬崖温泉 · 太平洋日出</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ ACTIVITIES ══════════════════ -->
+<div class="activities-section">
+  <div class="activities-inner">
+    <p class="section-label reveal">Activities</p>
+    <h2 class="section-title reveal">活动亮点</h2>
+
+    <div class="activity-list">
+      <div class="activity-item reveal">
+        <div class="activity-icon">🔥</div>
+        <div>
+          <div class="activity-name">篝火晚宴</div>
+          <div class="activity-desc">筧田之渊国家纪念物内，Tesla车灯环绕篝火，阿波尾鸡烤肉与高地威士忌，配合星空长曝光摄影。</div>
+        </div>
+      </div>
+      <div class="activity-item reveal">
+        <div class="activity-icon">🥾</div>
+        <div>
+          <div class="activity-name">祖谷溪葛桥徒步</div>
+          <div class="activity-desc">日本三大秘境之一，古代葛藤编织的悬桥，云雾中徒步体验极为震撼，是团队默契的天然考验。</div>
+        </div>
+      </div>
+      <div class="activity-item reveal">
+        <div class="activity-icon">🚤</div>
+        <div>
+          <div class="activity-name">大步危峡谷游船</div>
+          <div class="activity-desc">水面仰角配合陆上Tesla车队同框，峡谷地形提供天然画框，是最具冲击力的活动视频素材。</div>
+        </div>
+      </div>
+      <div class="activity-item reveal">
+        <div class="activity-icon">🧗</div>
+        <div>
+          <div class="activity-name">龙河洞探险路线</div>
+          <div class="activity-desc">1.75亿年钟乳石洞探险，配备专业向导和装备。洞内长曝光摄影是极具稀缺性的影像内容。</div>
+        </div>
+      </div>
+      <div class="activity-item reveal">
+        <div class="activity-icon">🛁</div>
+        <div>
+          <div class="activity-name">足摺岬悬崖温泉</div>
+          <div class="activity-desc">The Mana Village悬崖边露天温泉，直面太平洋，日落与日出皆可享用，是豪华收官的完美安排。</div>
+        </div>
+      </div>
+      <div class="activity-item reveal">
+        <div class="activity-icon">🍽️</div>
+        <div>
+          <div class="activity-name">Tesla × Mana 专属晚宴</div>
+          <div class="activity-desc">足摺岬海景餐厅，Tesla Japan合作专属包场晚宴，品牌露出与体验融合，是整趟活动的高潮节点。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ CTA ══════════════════ -->
+<div class="cta-section">
+  <div class="cta-title">DRIVE<br>TO THE<br>EDGE</div>
+  <p class="cta-sub">四国最南端 · 太平洋边 · 与Tesla共赴</p>
+
+  <div class="cta-details">
+    <div class="cta-detail">
+      <div class="label">出发</div>
+      <div class="value">大阪</div>
+    </div>
+    <div class="cta-detail">
+      <div class="label">终点</div>
+      <div class="value">足摺岬</div>
+    </div>
+    <div class="cta-detail">
+      <div class="label">里程</div>
+      <div class="value">700KM</div>
+    </div>
+    <div class="cta-detail">
+      <div class="label">行程</div>
+      <div class="value">4日3夜</div>
+    </div>
+    <div class="cta-detail">
+      <div class="label">合作</div>
+      <div class="value">Tesla Japan</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Expand/collapse day cards
+  function toggleDay(card) {
+    const content = card.querySelector('.day-content');
+    const hint = card.querySelector('.expand-hint');
+    const isOpen = card.classList.contains('open');
+
+    // Close all
+    document.querySelectorAll('.day-card').forEach(c => {
+      c.classList.remove('open');
+      c.querySelector('.day-content').style.display = 'none';
+      c.querySelector('.expand-hint').textContent = '点击展开 ↓';
+    });
+
+    if (!isOpen) {
+      card.classList.add('open');
+      content.style.display = 'block';
+      hint.textContent = '收起 ↑';
+    }
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80 * (entry.target.dataset.delay || 0));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.dataset.delay = i % 4;
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
